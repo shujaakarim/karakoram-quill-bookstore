@@ -21,8 +21,14 @@ from app.db.seed import seed_database
 def ensure_database_exists() -> None:
     """Connect to PostgreSQL maintenance DB and create custom DB if missing."""
     base_url = settings.DATABASE_URL.replace("postgresql+psycopg://", "postgresql://")
-    maintenance_url = base_url.rsplit("/", 1)[0] + "/postgres"
+    try:
+        with psycopg.connect(base_url, autocommit=True) as _:
+            print(f"Database '{settings.POSTGRES_DB}' is reachable.")
+            return
+    except psycopg.OperationalError:
+        pass
 
+    maintenance_url = base_url.rsplit("/", 1)[0] + "/postgres"
     with psycopg.connect(maintenance_url, autocommit=True) as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -43,11 +49,11 @@ def ensure_database_exists() -> None:
 
 def run_migrations() -> None:
     """Apply Alembic migrations to head."""
-    alembic_exe = Path(sys.executable).parent / "alembic.exe"
-    cmd = [str(alembic_exe), "upgrade", "head"] if alembic_exe.exists() else [
-        sys.executable, "-m", "alembic", "upgrade", "head"
-    ]
-    subprocess.run(cmd, cwd=str(BACKEND_DIR), check=True)
+    subprocess.run(
+        [sys.executable, "-m", "alembic", "upgrade", "head"],
+        cwd=str(BACKEND_DIR),
+        check=True,
+    )
     print("Alembic migrations applied successfully.")
 
 

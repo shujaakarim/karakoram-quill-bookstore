@@ -34,6 +34,15 @@ class Settings(BaseSettings):
     DEMO_CUSTOMER_EMAIL: str = "reader@example.com"
     DEMO_CUSTOMER_PASSWORD: str = ""
 
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        if value.startswith("postgres://"):
+            return value.replace("postgres://", "postgresql+psycopg://", 1)
+        if value.startswith("postgresql://"):
+            return value.replace("postgresql://", "postgresql+psycopg://", 1)
+        return value
+
     @field_validator("SECRET_KEY")
     @classmethod
     def validate_secret_key(cls, value: str) -> str:

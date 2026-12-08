@@ -30,12 +30,14 @@ def _set_auth_cookies(response: Response, user: User) -> None:
     csrf_token = generate_csrf_token()
     max_age = settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60
 
+    samesite_policy = "none" if settings.is_production else "lax"
+
     response.set_cookie(
         key=ACCESS_COOKIE_NAME,
         value=token,
         httponly=True,
         secure=settings.is_production,
-        samesite="lax",
+        samesite=samesite_policy,
         path="/",
         max_age=max_age,
     )
@@ -44,7 +46,7 @@ def _set_auth_cookies(response: Response, user: User) -> None:
         value=csrf_token,
         httponly=False,
         secure=settings.is_production,
-        samesite="lax",
+        samesite=samesite_policy,
         path="/",
         max_age=max_age,
     )
@@ -52,19 +54,20 @@ def _set_auth_cookies(response: Response, user: User) -> None:
 
 def _clear_auth_cookies(response: Response) -> None:
     """Clear authentication and CSRF cookies with matching attributes."""
+    samesite_policy = "none" if settings.is_production else "lax"
     response.delete_cookie(
         key=ACCESS_COOKIE_NAME,
         path="/",
         httponly=True,
         secure=settings.is_production,
-        samesite="lax",
+        samesite=samesite_policy,
     )
     response.delete_cookie(
         key=CSRF_COOKIE_NAME,
         path="/",
         httponly=False,
         secure=settings.is_production,
-        samesite="lax",
+        samesite=samesite_policy,
     )
 
 
@@ -136,12 +139,13 @@ def get_me(
 ) -> User:
     """Return the currently authenticated user's public profile."""
     if not request.cookies.get(CSRF_COOKIE_NAME):
+        samesite_policy = "none" if settings.is_production else "lax"
         response.set_cookie(
             key=CSRF_COOKIE_NAME,
             value=generate_csrf_token(),
             httponly=False,
             secure=settings.is_production,
-            samesite="lax",
+            samesite=samesite_policy,
             path="/",
             max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         )
