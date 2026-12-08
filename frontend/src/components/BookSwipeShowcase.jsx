@@ -39,7 +39,7 @@ function Book3D({ book, isCenter = false }) {
         }}
         className={
           isCenter
-            ? "relative h-72 w-48 sm:h-80 sm:w-52"
+            ? "relative h-56 w-40 sm:h-80 sm:w-52"
             : "relative h-52 w-36 sm:h-56 sm:w-40"
         }
       >

@@ -58,27 +58,27 @@ export default function ProductCard({ product, index = 0 }) {
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-3.5">
+      <div className="flex flex-1 flex-col p-2.5 sm:p-3.5">
         <Link to={`/product/${product.id}`}>
-          <h3 className="line-clamp-1 font-serif text-sm font-bold text-[#1E293B] transition-colors duration-200 group-hover:text-[#C8821E]">
+          <h3 className="line-clamp-1 font-serif text-xs font-bold text-[#1E293B] transition-colors duration-200 group-hover:text-[#C8821E] sm:text-sm">
             {product.title}
           </h3>
         </Link>
 
-        <div className="mt-1 flex items-center justify-between gap-2">
-          <p className="truncate text-xs text-slate-500">
+        <div className="mt-1 flex items-center justify-between gap-1.5">
+          <p className="truncate text-[11px] text-slate-500 sm:text-xs">
             {product.author_or_brand}
           </p>
-          <span className="shrink-0 text-sm font-bold text-[#C8821E]">
+          <span className="shrink-0 text-xs font-bold text-[#C8821E] sm:text-sm">
             ${Number(product.price).toFixed(2)}
           </span>
         </div>
 
         {/* Action Buttons */}
-        <div className="mt-3.5 flex items-center gap-2">
+        <div className="mt-2.5 flex items-center gap-1.5 sm:mt-3.5 sm:gap-2">
           <Link
             to={`/product/${product.id}`}
-            className="flex-1 rounded-lg border border-slate-200 bg-[#F1F5F9] py-2 text-center text-xs font-medium text-[#1E293B] transition-colors duration-200 hover:bg-slate-200"
+            className="flex-1 rounded-lg border border-slate-200 bg-[#F1F5F9] py-1.5 text-center text-[11px] font-medium text-[#1E293B] transition-colors duration-200 hover:bg-slate-200 sm:py-2 sm:text-xs"
           >
             Quick View
           </Link>
@@ -86,7 +86,7 @@ export default function ProductCard({ product, index = 0 }) {
             type="button"
             disabled={outOfStock}
             onClick={handleAddToCart}
-            className="flex-1 rounded-lg bg-[#1E293B] py-2 text-center text-xs font-medium text-white transition-all duration-200 hover:bg-slate-800 active:scale-95 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="flex-1 rounded-lg bg-[#1E293B] py-1.5 text-center text-[11px] font-medium text-white transition-all duration-200 hover:bg-slate-800 active:scale-95 disabled:cursor-not-allowed disabled:bg-slate-300 sm:py-2 sm:text-xs"
           >
             {outOfStock ? "Sold Out" : "Add to Bag"}
           </button>
